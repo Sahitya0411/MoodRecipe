@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@keyframes fade-in {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+
+@keyframes float {
+  0% { transform: translateY(0) }
+  50% { transform: translateY(-6px) }
+  100% { transform: translateY(0) }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+@keyframes caret-blink {
+  0%, 100% { border-color: transparent }
+  50% { border-color: currentColor }
+}
+
+.animate-fade-in { animation: fade-in .6s ease-out both }
+.animate-slide-up { animation: slide-up .6s ease-out both }
+.animate-float-slow { animation: float 6s ease-in-out infinite }
+
+.card-hover {
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card-hover:hover { transform: translateY(-4px) }
+
+.typewriter {
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid currentColor;
+  animation: typing 3.5s steps(38, end) 0.3s 1 normal both, caret-blink 1s steps(1) infinite;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-3d:hover {
+  transform: translateY(-10px) rotateX(4deg) rotateY(-4deg) scale(1.02);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-3d,
+  .card-3d:hover {
+    transition: none;
+    transform: none;
+    box-shadow: none;
+  }
+}
